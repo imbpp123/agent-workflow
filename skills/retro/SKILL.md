@@ -1,26 +1,23 @@
 ---
 name: retro
-description: Review an accepted or abandoned coding task, count returns and their causes, record tested workflow improvements and successful practices in a local journal. Use when asked for a retro or after substantial work is accepted.
+description: Use when asked for a retro or after the user accepts or abandons substantial coding work. Record returns, causes, and verified changes in the local journal.
 ---
 
 # Retro
 
-Read `../agent-workflow/SKILL.md` if it was not included in context. Locate the shared repo by resolving this skill directory; the journal is `../../scripts/journal.py` relative to this directory.
+1. Confirm the outcome from the conversation and source state. Count each time the user sent work back. Give one reason and one class per return. The classes are `verification`, `knowledge`, `scope`, `intent`, `tooling`, and `collision`. A change in what the user wants counts as `intent`.
+2. For a repeated defect, identify which skill, test, rule, or tool should have caught it. Fix and test it within the user's scope. Add a rule only when an existing one cannot cover the case. Keep successful practices that are reusable and new.
+3. Keep project facts in project docs. Put tested, portable lessons in shared skills without private names or paths. Keep the memory index small and save useful facts before removing old notes. Follow the user's authorization for shared edits, commits, pushes, publishing, and messages.
+4. If the task had any returns, the journal needs a verified change and evidence of its check. If either is missing, report the retro as unfinished and skip the entry. This also applies to abandoned work.
+5. Write one entry per project and stable task ID. Use `--rounds 0` with no causes when there were no returns. Use `--outcome abandoned` when the user stopped the task.
 
-1. Confirm what was accepted or abandoned from the conversation and source state. Do not invent acceptance, a return, or a cause.
-2. Count each human return once and record its plain reason. Separate changes in intent from defects. Use one class per return: `verification`, `knowledge`, `scope`, `intent`, `tooling`, `collision`.
-3. Find the existing skill, test, rule, or tool that should have prevented a repeated defect. Correct that mechanism and test the relevant behavior. Add a new rule only for a supported reusable gap. A return caused by changed intent may need an earlier preview, not another technical prohibition.
-4. Record a concrete change and evidence of its check. If work is blocked, report the unfinished retro; do not add a completed journal entry with imaginary changes. Keep a successful reusable practice when it adds knowledge.
-5. Put project facts in project docs and portable lessons in shared skills without private identifiers. Remove stale memory only after facts are preserved. Do not automatically commit, push, or publish.
-6. Write one journal record per task with a stable task id, project, area, return count, causes, changes, and evidence. Use a real issue id or another stable local id. Repeating a retro must not add another record for the same task.
+The shared repository is two levels above the resolved skill directory. From its root, run the journal command with the task's actual values.
 
 ```sh
-python3 /path/to/agent-workflow/scripts/journal.py add \
+python3 scripts/journal.py add \
   --project service --area http --task-id issue-42 --task 'Request timeout' \
   --rounds 1 --cause 'verification:Cancellation was not checked' \
-  --change 'Added a cancellation test' --evidence 'test or commit reference'
+  --change 'Added a cancellation test' --evidence 'TestRequestCancellation passed'
 ```
 
-Use `--rounds 0` without causes for first-pass acceptance. `--outcome abandoned` records abandoned work; count existing returns honestly. Journal content stays local.
-
-Report in Russian, a few lines: returns; main cause; what changed and how checked; any unresolved work. Statistics are observations with sample counts, not proof that a skill caused improvement.
+Report the return count, main cause, change, check, and any open work in a few lines of Russian. When reporting statistics, include the sample size and avoid claims about what caused the result.

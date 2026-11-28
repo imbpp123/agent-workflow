@@ -78,4 +78,13 @@ Record one cause per return. Cause classes are `verification`, `knowledge`, `sco
 python3 -m unittest discover -s tests -v
 ```
 
-Tests use temporary directories and do not verify live hook delivery in Codex. Skill evaluation instructions are in each Go skill's `evals/README.md`.
+Tests use temporary directories and do not verify live hook delivery in Codex.
+
+## Skill evaluations
+
+Each Go skill has cases in `evals/evals.json` and case notes in `evals/README.md`. The cases are manual and have no prepared projects. To run one in the Codex app, ask `Run go-testing eval case 1 locally in this session. Do not use an API key or GitHub Actions.` Choose the skill and case number, or ask for all its cases. Model use may count against your plan.
+
+1. Prepare a disposable project and any services listed in `setup`. Keep generated files and results outside Git.
+2. Give a fresh agent the project, the original `prompt` and `setup`, the skill, and any `additional_skills` with their relevant references. Keep `expected_output` and `assertions` with the evaluator. For a comparison, use the same setup in a fresh project and session. Say which skills you left out.
+3. Check the result against each assertion. For code, run the relevant commands and check failure paths. For a design task, inspect the proposed types and calls. Accept any solution that meets the task's requirements.
+4. Mark each assertion as `pass`, `fail`, or `not verified`. Give evidence for each result and name any missing tool, service, or check.

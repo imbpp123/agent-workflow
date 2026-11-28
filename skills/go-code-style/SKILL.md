@@ -5,6 +5,11 @@ description: Use when writing or reviewing Go code for style, readability, and i
 
 # Go code style
 
-Follow the project's Go version, conventions, and tools. Format changed Go files with `gofmt`. Keep code clear and direct. Preserve public APIs unless the task requires a change. Keep edits within the task scope.
+Follow the project's Go version and conventions. Run `gofmt` on changed Go files and use any other required project tools. Keep style edits in scope. Preserve public APIs unless the task requires a change.
 
-Read the [style reference](references/style.md) when writing or reviewing Go code. It covers names, repositories, errors, values, control flow, layout, and strings. Apply the rules where they make the code clearer. Add comments only when they explain a reason the code does not show.
+Read the section that matches the change.
+
+- [Names](references/style.md#names) and [repository names](references/style.md#repositories)
+- [Interfaces, errors, and resources](references/style.md#interfaces-errors-and-resources)
+- [Declarations and values](references/style.md#declarations-and-values) or [strings and conversions](references/style.md#strings-and-conversions)
+- [Control flow and functions](references/style.md#control-flow-and-functions) or [file layout](references/style.md#layout-and-organization)

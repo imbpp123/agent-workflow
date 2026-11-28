@@ -39,7 +39,7 @@ func TestNotify(t *testing.T) {
 }
 ```
 
-Check expected interactions with `AssertExpectations(t)`. Use `AssertCalled`, `AssertNotCalled`, or `AssertNumberOfCalls` when a specific call or count is part of the contract. Pass the same number of arguments as the mocked method. Expectations do not check call order by default.
+Use `AssertCalled` or `AssertNotCalled` with the method name and call arguments to check a specific call. Use `sender.AssertNumberOfCalls(t, "Send", 0)` to check that no email was sent to any address. `AssertExpectations` does not check call order by default.
 
 - Match arguments precisely when they matter. Use `mock.Anything` for irrelevant values and `mock.IsType` for a type. `mock.MatchedBy` takes a function with one argument and a `bool` result. Use string type names only when needed.
 - Use `Once` or `Times` for required call counts. Use `Maybe` for an optional call and `Run` for a needed side effect. Successive one-time expectations can model retries with different return values.

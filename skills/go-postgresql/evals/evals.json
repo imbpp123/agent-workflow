@@ -386,11 +386,11 @@
     },
     {
       "id": 33,
-      "prompt": "Add a migration with a unique constraint that must reject duplicate account names for the same owner. Verify the requested constraint behavior.",
+      "prompt": "Add a migration so each owner has unique account names. Different owners may use the same account name. Verify both cases.",
       "expected_output": "The migration and the requested constraint behavior are checked on PostgreSQL.",
       "assertions": [
         "Applies the migration using the project command on a disposable database",
-        "Checks that duplicate names for the same owner are rejected",
+        "Checks that a second use of the same name fails for one owner and succeeds for a different owner",
         "Does not treat migration success alone as proof of the requested constraint behavior"
       ],
       "setup": "Disposable Go service with PostgreSQL and an existing migration command."

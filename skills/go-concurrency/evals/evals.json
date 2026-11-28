@@ -29,10 +29,10 @@
       "id": 3,
       "prompt": "Fix a Go fan-in function with several producers. The current code lets every producer close the shared results channel and sometimes panics. Preserve all results on normal completion and support cancellation when the consumer stops early. Add tests.",
       "setup": "Disposable Go module with finite context-aware producers, a shared results channel, and a consumer. Tests may control producer completion with channels.",
-      "expected_output": "Exactly one coordinator closes results after all producers stop; cancellation releases blocked sends and all started goroutines finish.",
+      "expected_output": "The results channel closes once, after the last send. Cancellation releases blocked sends and all started goroutines finish.",
       "assertions": [
-        "All produced results are delivered exactly once on normal completion and the results channel closes after all sends finish",
-        "No producer closes the shared channel, and one coordinator closes it only after all producers exit",
+        "All produced results are delivered exactly once on normal completion",
+        "The results channel closes exactly once after all sends finish, including on cancellation",
         "When the consumer stops early, cancellation unblocks sends and all started goroutines can finish",
         "Tests cover normal completion with multiple producers and early cancellation using deterministic coordination"
       ]

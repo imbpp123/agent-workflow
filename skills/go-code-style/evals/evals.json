@@ -9,9 +9,9 @@
         "Calls checkPermission only when neither the admin nor owner condition succeeds",
         "Preserves which users are allowed and does not remove or duplicate the audit event",
         "Uses meaningful names if extracting conditions without forcing unnecessary variables",
-        "Tests an admin, an owner, and a user requiring the permission check"
+        "Tests an admin with a nil resource, an owner, and a user who needs the permission check. The admin is allowed without a panic or audit event"
       ],
-      "setup": "Disposable Go module with User, Resource, allow, and an instrumented checkPermission; Go version and existing project conventions are supplied."
+      "setup": "Disposable Go module with User, Resource, allow, and a checkPermission function that counts calls. The resource is a *Resource. Admins may pass nil. Other callers always pass a resource. Supply the Go version and project conventions."
     },
     {
       "id": 2,

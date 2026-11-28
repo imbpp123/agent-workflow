@@ -7,34 +7,9 @@
 
 ### Repositories
 
-- Name repository variables, fields, and parameters after the stored domain entity, in plural form. Use `bankAccounts` for a `BankAccountRepository` and `orders` for an `OrderRepository`.
-- When two repositories store the same entity, add their roles. Keep the plural entity name, as in `sourceAccounts` and `targetAccounts`.
-- Start method names with a verb, such as `GetByID`, `List`, or `Save`. Omit the entity name when the repository already makes it clear.
-- Keep the entity name when it helps distinguish the result. Use `ListTransactions` when an account repository returns transactions. Keep enough of the name to make the call clear.
-- Keep useful filter details, as in `ListByAccountID` on a transaction repository.
-- Give result collections their own names, such as `accountList`. Use a name such as `activeAccounts` only when the result contains only active accounts.
-
-For a repository that stores bank accounts, use these names for the interface, service field, and constructor parameter.
-
-```go
-type BankAccountRepository interface {
-	GetByID(ctx context.Context, id string) (BankAccount, error)
-	List(ctx context.Context) ([]BankAccount, error)
-	Save(ctx context.Context, account BankAccount) error
-}
-
-type accountService struct {
-	bankAccounts BankAccountRepository
-}
-
-func newAccountService(bankAccounts BankAccountRepository) *accountService {
-	return &accountService{
-		bankAccounts: bankAccounts,
-	}
-}
-```
-
-At the call site, use `bankAccounts.GetByID(ctx, accountID)` and `accountList, err := bankAccounts.List(ctx)`.
+- Use the plural entity name for repository variables, fields, and parameters, such as `bankAccounts` for a `BankAccountRepository`. Add roles when needed, as in `sourceAccounts` and `targetAccounts`.
+- Start methods with a verb. Use `GetByID`, `List`, or `Save` when the repository name makes the result clear. Keep a different result or a useful filter in the name, as in `ListTransactions` or `ListByAccountID`.
+- Give the result its own name, as in `accountList, err := bankAccounts.List(ctx)`. Use `activeAccounts` only for active accounts.
 
 ## Interfaces, errors, and resources
 
@@ -70,22 +45,19 @@ These rules apply to function parameters. Choose method receivers based on the t
 ## Control flow and functions
 
 - Handle errors and special cases early when this reduces nesting. Omit `else` after a branch that exits.
-- Use `switch` when it makes alternatives clearer. Give complex conditions names only when the names explain their purpose. Keep short-circuit evaluation and side effects.
+- Use `switch` when it makes alternatives clearer. Name a condition when the name explains its purpose.
 - Keep functions focused. Prefer a small number of parameters. Add a struct only when the values belong together or it improves the API.
 - Put `context.Context` first when a function needs it. Write the return values explicitly when a naked return would be unclear.
 - Prefer `range` when it makes iteration clearer. Use language features supported by the project's Go version.
 
-Name the cheap checks and leave a later check in the condition so it runs only when needed.
+Keep guarded reads and calls inside the condition. Here an admin can pass a nil resource. An owner can skip the permission check.
 
 ```go
 isAdmin := user.Role == RoleAdmin
-isOwner := resource.OwnerID == user.ID
-if isAdmin || isOwner || hasPermission(user, resource) {
+if isAdmin || resource.OwnerID == user.ID || hasPermission(user, resource) {
 	allow()
 }
 ```
-
-Moving `hasPermission` into a variable before the condition would call it even when an earlier check succeeds. Keep checks that depend on earlier guards in the right order, such as a field access after a nil check.
 
 ## Layout and organization
 

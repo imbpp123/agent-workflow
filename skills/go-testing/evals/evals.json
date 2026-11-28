@@ -58,7 +58,7 @@
         "Replaces public network access with a controlled dependency or local test server",
         "Waits for an explicit signal from the controlled dependency before canceling, instead of using sleeps for ordering",
         "Cancels the worker and observes its completion with bounded waits; cleanup also releases and waits for started work after a failed check",
-        "Runs the affected tests and go test -race on a supported platform, or reports why not; does not claim the race detector proves every path is safe"
+        "Runs the race detector on the package that contains the worker test on a supported platform, or reports why it could not run. Reports coverage only for paths that ran."
       ]
     },
     {
@@ -142,7 +142,7 @@
         "Exercises the real service for both successful and rejected orders",
         "Uses a mock or equally observable fake to verify one send on success and none on rejection",
         "When using testify/mock, implements the interface via Called, configures a specific recipient, and verifies expectations after execution",
-        "Uses the correct method argument count for any call assertions and isolates test cases"
+        "Isolates test cases and verifies zero sends to any address on rejection. If using AssertNumberOfCalls, passes only the test, method name, and expected count."
       ]
     },
     {
@@ -178,7 +178,7 @@
         "Does not attach Mock.Test(t) to a mock called from another goroutine and does not call require in the worker",
         "Waits for worker completion before test assertions and mock expectation verification",
         "Captures the relevant argument value at call time or otherwise prevents later mutation from invalidating call verification",
-        "Uses synchronization and runs the race detector when supported, reporting any unavailable check"
+        "Uses synchronization and runs the race detector on the package with the worker test when supported, reporting any unavailable check"
       ]
     },
     {

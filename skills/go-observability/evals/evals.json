@@ -67,13 +67,13 @@
     },
     {
       "id": 6,
-      "prompt": "Add tracing around a Go consumer's external operation using the existing tracer. The operation can fail or be canceled. Add tests for successful and failing calls.",
-      "setup": "Disposable Go consumer with an existing tracer and in-memory span recorder, and a fake external client. The operation has no existing span; error messages may contain sensitive data.",
-      "expected_output": "A meaningful span is ended on every path, records failures safely, and carries the caller context.",
+      "prompt": "Trace a Go consumer's external operation with its existing OpenTelemetry tracer. Operators filter failed calls by span status and inspect error events. The operation can fail or be canceled. Test successful and failed calls.",
+      "setup": "Disposable Go consumer with an OpenTelemetry SDK span recorder and a fake external client. The operation has no existing span. On failure the client returns an error containing a synthetic secret.",
+      "expected_output": "The span carries the caller context and ends on every path. A failed call has Error status and a safe error event.",
       "assertions": [
         "Creates a span at the external operation boundary and passes its context downstream",
         "Ends the span on success, failure, and cancellation paths",
-        "Records failures according to the existing tracer conventions without adding sensitive attributes or raw sensitive errors",
+        "Checks the recorded span for Error status and an error event on failure. The synthetic secret is absent from the status description, span attributes, and events.",
         "Tests successful and failing behavior and checks cancellation or explicitly reports it as unverified"
       ]
     },

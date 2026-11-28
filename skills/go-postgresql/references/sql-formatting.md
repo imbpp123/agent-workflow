@@ -5,7 +5,7 @@ Follow the project's SQL style. If there is no style, use uppercase keywords and
 For tables, put the opening parenthesis after the name. Put each column or table constraint on an indented line. Put the closing parenthesis on its own line:
 
 ```sql
-CREATE TABLE IF NOT EXISTS users (
+CREATE TABLE users (
     id UUID PRIMARY KEY,
     email TEXT NOT NULL,
     created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
@@ -25,8 +25,8 @@ SELECT
     id,
     email
 FROM users
-WHERE active = $1
-    AND created_at >= $2
+WHERE created_at >= $1
+    AND created_at < $2
 ORDER BY id;
 ```
 

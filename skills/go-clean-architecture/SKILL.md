@@ -34,7 +34,7 @@ Use these rules when the project uses Clean Architecture or the user asks for it
 
 ## Repositories and adapters
 
-- Use repositories for SQL, data mapping, and storage error translation. Their writes must join the use case's transaction when they must commit together.
+- Use repositories for SQL, data mapping, and storage error translation.
 - Use handlers to read requests and build responses. Map errors to the response contract.
 - Use external clients to map requests and responses for external APIs.
 - Keep business decisions and use case steps out of repositories and adapters. Delegate them to application or domain code.

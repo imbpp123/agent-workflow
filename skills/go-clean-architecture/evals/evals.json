@@ -70,7 +70,7 @@
       "assertions": [
         "The handler translates HTTP input and output and delegates to an application operation without executing SQL or owning the business rule",
         "Domain behavior owns the business invariant and the repository owns persistence",
-        "The use case depends on consumer-defined ports, the PostgreSQL adapter implements them, and concrete dependencies are wired at the entry point",
+        "The use case defines its ports. A SQL adapter implements them using database/sql. The entry point connects the dependencies",
         "The existing HTTP contract is preserved and the proposal does not require a new layer or an interface for every type",
         "Dependencies are connected with constructors or factory functions. The proposal does not add, use, or recommend a DI framework"
       ]

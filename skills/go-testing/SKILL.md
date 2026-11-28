@@ -7,7 +7,7 @@ description: Use when writing, reviewing, or running Go tests, or verifying Go c
 
 Read the project's test commands and dependency rules first. Find affected modules, workspaces, build tags, generated files, and required services. Run tests and relevant static checks in each affected module. A root `go test ./...` may not cover every module.
 
-This skill covers test design, fakes, mocks, Testify, check commands, and reporting. Use [go-concurrency](../go-concurrency/SKILL.md) for goroutine ownership, cancellation, and tests that prove worker shutdown.
+Use [go-concurrency](../go-concurrency/SKILL.md) for goroutine ownership, cancellation, and tests that prove worker shutdown.
 
 ## Unit tests
 
@@ -24,7 +24,7 @@ This skill covers test design, fakes, mocks, Testify, check commands, and report
 - Check changed Go files with `gofmt -l`. Run project static checks and `go vet ./...` in affected modules when applicable.
 - Test HTTP handlers with normal requests, invalid input, dependency failures, and cancellation where relevant. Run CLI or startup changes through the actual command.
 - Use integration checks for real database, queue, or external-service behavior. Report commands that ran, their results, and checks that could not run. Give the reason for each missing check.
-- For shared state or goroutines, run `go test -race` on a supported platform. See [lifecycle testing](../go-concurrency/references/lifecycle-testing.md) for its coverage limits and shutdown checks.
+- For shared state or goroutines, run the race detector on the affected packages, for example `go test -race ./internal/worker/...`, on a supported platform. See [lifecycle testing](../go-concurrency/references/lifecycle-testing.md) for coverage limits and shutdown checks.
 
 ## Reference
 

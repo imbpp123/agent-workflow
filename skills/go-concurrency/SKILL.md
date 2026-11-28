@@ -10,7 +10,7 @@ Follow the project's Go version, conventions, and dependencies. Use concurrency 
 - Give each goroutine an owner and an exit condition. Let the owner observe completion when needed. Define how cancellation and errors reach other work.
 - Protect shared mutable state or transfer ownership clearly. Choose channels, locks, or atomics to keep the required state valid.
 - Limit concurrency when work or resources need a bound. A blocked operation must finish or support cancellation when its caller stops waiting.
-- Test concurrent behavior and prove worker shutdown. Use explicit signals and wait for started workers. Run `go test -race` for affected packages on a supported platform. It covers only paths that run.
+- Test concurrent behavior with explicit signals. If the code starts workers, check that they exit. Run `go test -race` for affected packages on a supported platform. It covers only paths that run.
 
 This skill covers lifetime, ownership, cancellation, blocking, and synchronization. Use [go-testing](../go-testing/SKILL.md) for general test design, fakes, mocks, and check reporting.
 
