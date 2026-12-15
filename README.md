@@ -1,10 +1,10 @@
 # Agent Workflow
 
-Shared Codex skills and local tools for software delivery and retros. The workflow is language-independent; additional skills cover Go. Local tools require Python 3.9+ and use the standard library.
+Shared skills for Codex and Claude Code, plus local tools for software delivery and retros. The workflow is language-independent; additional skills cover Go. Local tools require Python 3.9+ and use the standard library.
 
 ## Skills
 
-- `agent-workflow` — task delivery and verification through the real entry point.
+- `agent-workflow` — deliver one change: define done, build small, check through the real entry point, report.
 - `dev-harness` — run a project with Claude as threads: grill, plan, build, review, docs.
 - `go-clean-architecture` — Go architecture and dependency boundaries.
 - `go-code-style` — Go code style and readability.
@@ -12,7 +12,7 @@ Shared Codex skills and local tools for software delivery and retros. The workfl
 - `go-observability` — logging, metrics, and tracing.
 - `go-postgresql` — PostgreSQL access from Go.
 - `go-testing` — Go tests and verification.
-- `retro` — review accepted or abandoned work and record evidence.
+- `retro` — find why accepted or abandoned work came back, fix the cause, and record evidence.
 
 ## Install
 
@@ -23,9 +23,9 @@ python3 scripts/install.py --project /path/to/project
 python3 scripts/install.py --project /path/to/project --apply
 ```
 
-Use `--global` instead of `--project /path/to/project` for the current user. The installer links all skills under `.agents/skills` and refuses to replace existing skills. The target directory must exist. Automatic installation on Windows is not supported.
+Use `--global` instead of `--project /path/to/project` for the current user. The installer links all skills under `.agents/skills` for Codex and refuses to replace existing skills. For Claude Code, add `--runtime claude`: the installer links the skills under `.claude/skills` instead. Context hooks are only for Codex. The target directory must exist. Automatic installation on Windows is not supported.
 
-Start a new Codex session after installation. Codex can select skills by description, or you can invoke one explicitly, for example `$go-concurrency` or `$retro`. Automatic selection and compliance are not guaranteed. The links point to the source skills, so edits to `SKILL.md` are available in new sessions without reinstalling.
+Start a new session after installation. The agent can select skills by description, or you can invoke one explicitly, for example `$retro` in Codex or `/retro` in Claude Code. Automatic selection and compliance are not guaranteed. The links point to the source skills, so edits to `SKILL.md` are available in new sessions without reinstalling.
 
 ## Project rules
 
@@ -60,7 +60,7 @@ Replace old `go-coding` and `go-architecture` configuration entries with current
 
 ## Journal and retro
 
-Use `$retro` after substantial work is accepted or abandoned. `scripts/journal.py` stores local records in `~/.codex/agent-workflow/journal.sqlite` by default; use `AGENT_JOURNAL_DB` or `--db` to override it. Keep journal data out of Git.
+Use the `retro` skill after substantial work is accepted or abandoned. Without this repository, for example in a cloud session, the retro puts the journal fields in its report instead. `scripts/journal.py` stores local records in `~/.codex/agent-workflow/journal.sqlite` by default; use `AGENT_JOURNAL_DB` or `--db` to override it. Keep journal data out of Git.
 
 ```sh
 python3 scripts/journal.py --db /path/to/journal.sqlite add \
