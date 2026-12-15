@@ -5,7 +5,7 @@ Shared skills for Codex and Claude Code, plus local tools for software delivery 
 ## Skills
 
 - `agent-workflow` — deliver one change: define done, build small, check through the real entry point, report.
-- `dev-harness` — run a project with Claude as threads: grill, plan, build, review, docs.
+- `dev-harness` — run a project with Claude as threads: grill, plan, build, review, docs with a short retro.
 - `go-clean-architecture` — Go architecture and dependency boundaries.
 - `go-code-style` — Go code style and readability.
 - `go-concurrency` — goroutines, synchronization, channels, and tests.
@@ -60,7 +60,7 @@ Replace old `go-coding` and `go-architecture` configuration entries with current
 
 ## Journal and retro
 
-Use the `retro` skill after substantial work is accepted or abandoned. Without this repository, for example in a cloud session, the retro puts the journal fields in its report instead. `scripts/journal.py` stores local records in `~/.codex/agent-workflow/journal.sqlite` by default; use `AGENT_JOURNAL_DB` or `--db` to override it. Keep journal data out of Git.
+Use the `retro` skill after substantial work is accepted or abandoned. Without this repository, for example in a cloud session, the retro writes the journal fields to the project's `docs/RETRO.md` in a dev-harness project, or to its report in other projects. A shared skill changes only after the same cause came back twice; the first time the lesson is recorded as `open`. `scripts/journal.py` stores local records in `~/.codex/agent-workflow/journal.sqlite` by default; use `AGENT_JOURNAL_DB` or `--db` to override it. Keep journal data out of Git.
 
 ```sh
 python3 scripts/journal.py --db /path/to/journal.sqlite add \
