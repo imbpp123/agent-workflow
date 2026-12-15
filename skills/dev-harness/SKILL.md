@@ -14,24 +14,23 @@ This skill describes how the user runs software projects with Claude. It has no 
 
 ## Pipeline: grill → plan → build → review → docs
 
-Each feature (or the MVP) gets its own folder `docs/features/<feature>/`, named after the feature in short kebab-case, for example `docs/features/user-login/`. It holds the feature's `SPEC.md` and `PLAN.md`. Several features can be in progress at the same time.
-
-1. **Grill.** Interview the user one question at a time until the feature or MVP is clear: scope, what comes later, edge cases. Give a default answer with each question. Read `docs/PRODUCT.md` first, so the spec does not repeat or break earlier decisions. No code. Output: `docs/features/<feature>/SPEC.md` in a PR.
-2. **Plan.** Cut the spec into small parts. Each part fits one build session and has "Done when" checks. List assumptions that the spec did not decide. Output: `docs/features/<feature>/PLAN.md` and, for a new project, `AGENTS.md` (how to build and test, repo layout, conventions) in a PR. The user approves it.
-3. **Build.** One plan part = one new thread = one PR, in plan order. Write tests first. Follow `AGENTS.md`. Read the feature's SPEC and PLAN. Do not change the spec silently. If the spec is wrong, stop and ask. For steps that need the user's machine or accounts (live checks, tokens, logins), give exact copy-paste commands.
-4. **Review.** For every build PR, a separate fresh thread checks it against the feature's SPEC and PLAN and against AGENTS, runs the tests, and posts findings on the PR, most important first. Bugs go back to the build thread. Product choices go to the user with a recommendation. After fixes, review again and post on the PR which commit fixes which finding. Repeat until clean.
+1. **Grill.** Interview the user one question at a time until the feature or MVP is clear: scope, what comes later, edge cases. Give a default answer with each question. First read the `docs/features/` files that the work touches, so the spec does not repeat or break what exists. No code. Output: `docs/SPEC.md` in a PR.
+2. **Plan.** Cut the spec into small parts. Each part fits one build session and has "Done when" checks. List assumptions that the spec did not decide. Output: `docs/PLAN.md` and, for a new project, `AGENTS.md` (how to build and test, repo layout, conventions) in a PR. The user approves it.
+3. **Build.** One plan part = one new thread = one PR, in plan order. Write tests first. Follow `AGENTS.md`. Do not change the spec silently. If the spec is wrong, stop and ask. For steps that need the user's machine or accounts (live checks, tokens, logins), give exact copy-paste commands.
+4. **Review.** For every build PR, a separate fresh thread checks it against SPEC, PLAN, and AGENTS, runs the tests, and posts findings on the PR, most important first. Bugs go back to the build thread. Product choices go to the user with a recommendation. After fixes, review again and post on the PR which commit fixes which finding. Repeat until clean.
 5. **Docs.** After each part is merged, a fresh thread moves the part's facts into the permanent docs and reviews all docs. One PR. The same thread runs the retro for the part and puts it in the same PR (see Docs and Retro below).
 
 The coordinator moves on by itself: after the user merges a part, it starts the docs thread and the next build thread.
 
 ## Docs
 
-The feature's SPEC and PLAN are temporary. They live only while the feature is built. The permanent docs describe the product as it is now.
+`docs/SPEC.md` and `docs/PLAN.md` are temporary. They live only while one piece of work is built. The permanent docs describe the product as it is now.
 
-- After each merged part, move its facts to the permanent docs: product behavior and decisions to `docs/PRODUCT.md`, how it is built to `docs/ARCHITECTURE.md`. Then remove the finished part from the feature's SPEC and PLAN.
-- After the last part of a feature, delete its folder `docs/features/<feature>/`. Git and the PRs keep the history. A new feature starts with a new grill and a new folder.
+- Keep one permanent file per functional area: `docs/features/<area>.md`, named in short kebab-case, for example `docs/features/payments.md`. It says what the area does and which decisions were taken.
+- After each merged part, move its facts out of SPEC. If the part changes an existing area, update that area's file. If it adds a new area that is not related to the existing ones, create a new file. How the system is built goes to `docs/ARCHITECTURE.md`. Then remove the finished part from SPEC and PLAN.
+- After the last part, delete `docs/SPEC.md` and `docs/PLAN.md`. Git and the PRs keep the history. The next piece of work starts with a new grill and a new spec.
 - Review all docs: remove duplicates and old text. Keep one fact in one place. Keep it short.
-- Use fixed, plain file names without numbers: `docs/PRODUCT.md`, `docs/ARCHITECTURE.md`, `docs/RETRO.md`. Do not invent other names per project. Do not merge the docs into one README.
+- Use plain file names without numbers. Keep the fixed names `docs/ARCHITECTURE.md` and `docs/RETRO.md` in every project. Name area files after the area. Do not merge the docs into one README.
 - Keep `README.md` short: what the project is, how to run it, and a list of links to the docs in reading order.
 
 ## Retro
@@ -57,7 +56,7 @@ The docs thread checks why work came back in the merged part. There is no extra 
 
 ## Templates
 
-### docs/features/<feature>/SPEC.md
+### docs/SPEC.md
 
 ```markdown
 # <Product or feature> spec
@@ -81,10 +80,10 @@ One or two sentences: who it is for and what problem it solves.
 - ...
 ```
 
-### docs/features/<feature>/PLAN.md
+### docs/PLAN.md
 
 ```markdown
-# <Feature> plan
+# Plan
 
 ## Assumptions
 - <decision the spec did not make>
@@ -119,7 +118,7 @@ Use the dev-harness skill.
 
 ## Do not
 - Commit secrets or personal data.
-- Change a feature's SPEC.md without asking.
+- Change docs/SPEC.md without asking.
 ```
 
 ### docs/RETRO.md
@@ -136,15 +135,15 @@ One line per merged part. Newest last.
 | <date> | <part name> | 1 | knowledge: <what the agent got wrong> | open: <lesson for skill X> | <PR link> |
 ```
 
-### docs/PRODUCT.md
+### docs/features/<area>.md
 
 ```markdown
-# Product
+# <Area>
 
-What the product does now and why. One line each. No plans here.
+What this area does now. No plans here.
 
 ## Behavior
-- <feature>: <what it does>
+- <case>: <what happens>
 
 ## Decisions
 - <decision>: <reason>
