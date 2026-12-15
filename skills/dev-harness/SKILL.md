@@ -30,6 +30,7 @@ The docs thread checks why work came back in the merged part. There is no extra 
 - Give each return one cause class: `verification`, `knowledge`, `scope`, `intent`, `tooling`, or `collision`.
 - Add one line for the part to `docs/RETRO.md`. With no returns, write 0 and stop.
 - When the cause is a missing project fact, rule, or test, fix it now, for example in `AGENTS.md`.
+- Tell the coordinator about each new project rule or test. The next build thread starts before the docs PR is merged, so the coordinator passes the rule to that thread at once.
 - When the cause is in a shared skill, write the lesson in the line and mark it `open`. Do not change the skill yet.
 - When `docs/RETRO.md` shows the same skill cause in two parts, tell the user and propose one change to that skill, outside the project PR. The user decides.
 
