@@ -1,17 +1,39 @@
 ---
 name: retro
-description: Use when asked for a retro or after the user accepts or abandons substantial coding work. Record returns, causes, and verified changes in the local journal.
+description: Use when the user asks for a retro, or after the user accepts or abandons substantial coding work, to find why work came back and which skill, test, or rule should change.
 ---
 
 # Retro
 
-1. Confirm the outcome from the conversation and source state. Count each time the user sent work back. Give one reason and one class per return. The classes are `verification`, `knowledge`, `scope`, `intent`, `tooling`, and `collision`. A change in what the user wants counts as `intent`.
-2. For a repeated defect, identify which skill, test, rule, or tool should have caught it. Fix and test it within the user's scope. Add a rule only when an existing one cannot cover the case. Keep successful practices that are reusable and new.
-3. Keep project facts in project docs. Put tested, portable lessons in shared skills without private names or paths. Keep the memory index small and save useful facts before removing old notes. Follow the user's authorization for shared edits, commits, pushes, publishing, and messages.
-4. If the task had any returns, the journal needs a verified change and evidence of its check. If either is missing, report the retro as unfinished and skip the entry. This also applies to abandoned work.
-5. Write one entry per project and stable task ID. Use `--rounds 0` with no causes when there were no returns. Use `--outcome abandoned` when the user stopped the task.
+## 1. Count the returns
 
-The shared repository is two levels above the resolved skill directory. From its root, run the journal command with the task's actual values.
+Confirm the outcome from the conversation and the source state. A return is each time the user, a reviewer, or CI sent the work back. Give each return one reason and one class:
+
+| Class | Use when |
+| --- | --- |
+| `verification` | A check was missing or did not use the real entry point. |
+| `knowledge` | The agent did not know or misread a fact, API, or rule. |
+| `scope` | The change did too much or too little. |
+| `intent` | The user wanted something else, or changed what they want. |
+| `tooling` | A tool, environment, or permission failed. |
+| `collision` | Other work or another agent changed the same thing. |
+
+## 2. Fix the cause
+
+For a repeated defect, name the skill, test, rule, or tool that should have caught it. Fix it and test the fix within the user's scope. Add a new rule only when no existing rule can cover the case. Keep successful practices that are new and reusable.
+
+Put facts in the right place:
+
+- Project facts go to project docs, project instructions, or project memory.
+- Tested, portable lessons go to shared skills, without private names or paths.
+
+Follow the user's permission for shared edits, commits, pushes, and messages. A retro alone does not allow publishing.
+
+## 3. Record it
+
+A task with returns needs a verified change and evidence of its check. If either is missing, report the retro as unfinished and do not record it. This also applies to abandoned work.
+
+If this repository's `scripts/journal.py` is available (the repository root is two levels above the real skill directory), write one entry per project and stable task ID. Use `--rounds 0` with no causes when there were no returns. Use `--outcome abandoned` when the user stopped the task.
 
 ```sh
 python3 scripts/journal.py add \
@@ -20,4 +42,8 @@ python3 scripts/journal.py add \
   --change 'Added a cancellation test' --evidence 'TestRequestCancellation passed'
 ```
 
-Report the return count, main cause, change, check, and any open work in a few lines of Russian. When reporting statistics, include the sample size and avoid claims about what caused the result.
+If the journal is not available, for example in a cloud session or when the skill was installed without the repository, put the same fields in your report and do not create a journal elsewhere.
+
+## 4. Report
+
+Report in a few lines, in the user's language: the return count, the main cause, the change, its check, and any open work. When you report statistics, give the sample size and do not claim what caused the result.

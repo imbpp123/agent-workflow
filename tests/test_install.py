@@ -43,6 +43,52 @@ class InstallTests(unittest.TestCase):
         self.assertTrue((self.target / ".agents/skills/retro/SKILL.md").is_file())
         self.assertFalse((self.target / ".codex").exists())
 
+    def test_claude_runtime_links_into_claude_skills(self):
+        result = install.install(self.target, self.repo, apply=True, runtime="claude")
+        dest = self.target / ".claude/skills/agent-workflow"
+        self.assertEqual(result["new_links"], [str(dest)])
+        self.assertEqual(dest.resolve(), (self.repo / "skills/agent-workflow").resolve())
+        self.assertFalse((self.target / ".agents").exists())
+        self.assertFalse((self.target / ".codex").exists())
+
+    def test_claude_runtime_rejects_hooks_before_writing(self):
+        with self.assertRaisesRegex(ValueError, "hooks"):
+            install.install(self.target, self.repo, apply=True, runtime="claude", with_hooks=True)
+        self.assertEqual(list(self.target.iterdir()), [])
+
+    def test_unknown_runtime_is_rejected(self):
+        with self.assertRaisesRegex(ValueError, "runtime"):
+            install.install(self.target, self.repo, apply=True, runtime="vim")
+        self.assertEqual(list(self.target.iterdir()), [])
+
+    def test_claude_runtime_does_not_replace_existing_skill(self):
+        dest = self.target / ".claude/skills/agent-workflow"
+        dest.mkdir(parents=True)
+        (dest / "SKILL.md").write_text("Existing", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "already exists"):
+            install.install(self.target, self.repo, apply=True, runtime="claude")
+        self.assertEqual((dest / "SKILL.md").read_text(), "Existing")
+
+    def test_cli_claude_runtime_installs_real_skills(self):
+        script = install.ROOT / "scripts/install.py"
+        run = subprocess.run(
+            [sys.executable, str(script), "--project", str(self.target), "--runtime", "claude", "--apply"],
+            capture_output=True, text=True,
+        )
+        self.assertEqual(run.returncode, 0, run.stderr)
+        self.assertTrue((self.target / ".claude/skills/retro/SKILL.md").is_file())
+
+    def test_cli_claude_runtime_with_hooks_fails(self):
+        script = install.ROOT / "scripts/install.py"
+        run = subprocess.run(
+            [sys.executable, str(script), "--project", str(self.target), "--runtime", "claude",
+             "--with-hooks", "--apply"],
+            capture_output=True, text=True,
+        )
+        self.assertEqual(run.returncode, 1)
+        self.assertIn("hooks", run.stderr)
+        self.assertEqual(list(self.target.iterdir()), [])
+
     def test_default_leaves_existing_hook_file_alone(self):
         path = self.write_config({"hooks": {"SessionStart": [{"hooks": [{"statusMessage": install.MARKER}]}]}})
         before = path.read_bytes()

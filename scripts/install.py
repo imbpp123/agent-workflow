@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Link shared skills and optionally merge context hooks. Dry run unless --apply is set."""
+"""Link shared skills for Codex or Claude Code and optionally merge Codex context hooks. Dry run unless --apply is set."""
 from __future__ import annotations
 
 import argparse
@@ -13,6 +13,8 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parent.parent
 MARKER = "Agent Workflow: load shared skills"
+# Each runtime reads skills from its own directory.
+SKILL_DIRS = {"codex": ".agents/skills", "claude": ".claude/skills"}
 
 
 def hook_config(path, repo):
@@ -51,14 +53,18 @@ def hook_config(path, repo):
     return config
 
 
-def plan(target, repo=ROOT, *, with_hooks=False):
+def plan(target, repo=ROOT, *, with_hooks=False, runtime="codex"):
+    if runtime not in SKILL_DIRS:
+        raise ValueError("unknown runtime: " + str(runtime))
+    if with_hooks and runtime != "codex":
+        raise ValueError("context hooks are supported only for the codex runtime")
     target, repo = Path(target).expanduser().resolve(), Path(repo).resolve()
     sources = sorted(p for p in (repo / "skills").iterdir() if p.is_dir() and (p / "SKILL.md").is_file())
     if not sources:
         raise ValueError("no skills found")
     links = []
     for source in sources:
-        dest = target / ".agents/skills" / source.name
+        dest = target / SKILL_DIRS[runtime] / source.name
         if dest.is_symlink() and dest.resolve() == source.resolve():
             continue
         if dest.exists() or dest.is_symlink():
@@ -87,8 +93,8 @@ def write_json(path, value):
             os.unlink(tmp)
 
 
-def install(target, repo=ROOT, apply=False, *, with_hooks=False):
-    links, path, config = plan(target, repo, with_hooks=with_hooks)
+def install(target, repo=ROOT, apply=False, *, with_hooks=False, runtime="codex"):
+    links, path, config = plan(target, repo, with_hooks=with_hooks, runtime=runtime)
     if apply:
         for source, dest in links:
             dest.parent.mkdir(parents=True, exist_ok=True)
@@ -103,7 +109,9 @@ def main(argv=None):
     scope = parser.add_mutually_exclusive_group(required=True)
     scope.add_argument("--project", type=Path)
     scope.add_argument("--global", dest="user", action="store_true")
-    parser.add_argument("--with-hooks", action="store_true", help="Install context hooks as well as skills")
+    parser.add_argument("--runtime", choices=sorted(SKILL_DIRS), default="codex",
+                        help="Agent that reads the skills (default: codex)")
+    parser.add_argument("--with-hooks", action="store_true", help="Install context hooks as well as skills (codex only)")
     parser.add_argument("--apply", action="store_true")
     args = parser.parse_args(argv)
     try:
@@ -112,7 +120,7 @@ def main(argv=None):
         target = Path.home() if args.user else args.project
         if not target.is_dir():
             raise ValueError("target directory must exist")
-        print(json.dumps(install(target, apply=args.apply, with_hooks=args.with_hooks), ensure_ascii=False, indent=2))
+        print(json.dumps(install(target, apply=args.apply, with_hooks=args.with_hooks, runtime=args.runtime), ensure_ascii=False, indent=2))
         return 0
     except (ValueError, OSError) as error:
         print("install: " + str(error), file=sys.stderr)
