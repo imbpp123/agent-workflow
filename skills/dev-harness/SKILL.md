@@ -18,9 +18,20 @@ This skill describes how the user runs software projects with Claude. It has no 
 2. **Plan.** Cut the spec into small parts. Each part fits one build session and has "Done when" checks. List assumptions that the spec did not decide. Output: `docs/PLAN.md` and `AGENTS.md` (how to build and test, repo layout, conventions) in a PR. The user approves it.
 3. **Build.** One plan part = one new thread = one PR, in plan order. Write tests first. Follow `AGENTS.md`. Do not change the spec silently. If the spec is wrong, stop and ask. For steps that need the user's machine or accounts (live checks, tokens, logins), give exact copy-paste commands.
 4. **Review.** For every build PR, a separate fresh thread checks it against SPEC, PLAN, and AGENTS, runs the tests, and posts findings on the PR, most important first. Bugs go back to the build thread. Product choices go to the user with a recommendation. After fixes, review again and post on the PR which commit fixes which finding. Repeat until clean.
-5. **Docs.** After each part is merged, a fresh thread updates `docs/ARCHITECTURE.md` (parts, data flow, deploy, monitoring) and reviews all docs. Remove duplicates and old text. Keep one fact in one place. Keep it short. One PR.
+5. **Docs.** After each part is merged, a fresh thread updates `docs/ARCHITECTURE.md` (parts, data flow, deploy, monitoring) and reviews all docs. Remove duplicates and old text. Keep one fact in one place. Keep it short. One PR. The same thread runs the retro for the part and puts it in the same PR (see Retro).
 
 The coordinator moves on by itself: after the user merges a part, it starts the docs thread and the next build thread.
+
+## Retro
+
+The docs thread checks why work came back in the merged part. There is no extra thread. Use the retro skill when it is available.
+
+- Count the returns in the part's PR: each review round with findings, each failed CI run that needed a fix, and each change the user asked for.
+- Give each return one cause class: `verification`, `knowledge`, `scope`, `intent`, `tooling`, or `collision`.
+- Add one line for the part to `docs/RETRO.md`. With no returns, write 0 and stop.
+- When the cause is a missing project fact, rule, or test, fix it now, for example in `AGENTS.md`.
+- When the cause is in a shared skill, write the lesson in the line and mark it `open`. Do not change the skill yet.
+- When `docs/RETRO.md` shows the same skill cause in two parts, tell the user and propose one change to that skill, outside the project PR. The user decides.
 
 ## Rules
 
@@ -94,6 +105,20 @@ Done when:
 ## Do not
 - Commit secrets or personal data.
 - Change docs/SPEC.md without asking.
+```
+
+### docs/RETRO.md
+
+```markdown
+# Retro log
+
+One line per merged part. Newest last.
+
+| Date | Part | Returns | Causes | Change | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| <date> | <part name> | 0 | - | - | <PR link> |
+| <date> | <part name> | 1 | verification: <what was not checked> | AGENTS.md: <new rule> | <PR link> |
+| <date> | <part name> | 1 | knowledge: <what the agent got wrong> | open: <lesson for skill X> | <PR link> |
 ```
 
 ### docs/ARCHITECTURE.md

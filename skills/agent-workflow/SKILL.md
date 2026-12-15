@@ -28,4 +28,4 @@ This skill covers one change from start to report. For the whole project pipelin
 
 - Use the language skills for the stack, for example go-testing or go-code-style.
 - For a risky architecture decision, get an independent review when it is available and allowed. Give the reviewer the problem and the source, not your conclusion. Check each finding yourself.
-- After the user accepts or abandons a substantial task, use [retro](../retro/SKILL.md).
+- After the user accepts or abandons a substantial task, use [retro](../retro/SKILL.md). In a dev-harness project, the docs thread runs the retro after the merge.
