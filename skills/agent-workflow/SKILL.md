@@ -9,7 +9,7 @@ This skill covers one change from start to report. For the whole project pipelin
 
 ## Steps
 
-1. **Read.** Read the project's AGENTS.md, README, and the docs they link. In a dev-harness project, also read docs/SPEC.md and your part in docs/PLAN.md. Check Git state before you edit. Check facts from memory against the code or the running system.
+1. **Read.** Read the project's AGENTS.md, README, and the docs they link. In a dev-harness project, also read docs/PRODUCT.md, the feature's SPEC.md, and your part in its PLAN.md under docs/features/<feature>/. Check Git state before you edit. Check facts from memory against the code or the running system.
 2. **Define done.** Write the expected behavior and how you will check it. A plan part's "Done when" list is this definition. If something is unclear, state a reasonable assumption and continue. Ask only when a product decision is missing or the spec looks wrong. Do not change the spec on your own.
 3. **Decide.** Choose technical details yourself. For taste or unclear product behavior, show a small preview or options with a recommendation before you build everything.
 4. **Build small.** Add behavior or storage only for a current requirement. Write tests first when the project allows it. Cover non-trivial logic, edge cases, and failures with deterministic tests.
