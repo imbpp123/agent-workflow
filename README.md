@@ -5,6 +5,7 @@ Shared Codex skills and local tools for software delivery and retros. The workfl
 ## Skills
 
 - `agent-workflow` — task delivery and verification through the real entry point.
+- `dev-harness` — run a project with Claude as threads: grill, plan, build, review, docs.
 - `go-clean-architecture` — Go architecture and dependency boundaries.
 - `go-code-style` — Go code style and readability.
 - `go-concurrency` — goroutines, synchronization, channels, and tests.
